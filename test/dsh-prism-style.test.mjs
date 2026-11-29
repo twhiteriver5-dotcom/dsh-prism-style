@@ -175,6 +175,15 @@ test('Cordis host half exports apply(ctx), registers prefix route, enforces CSRF
     assert.equal(saved.status, 200);
     assert.equal(saved.data.prefs.palette, 'crystal');
     assert.equal((await callApi('GET', '/api/dsh-prism-style/config')).data.prefs.palette, 'crystal');
+
+    // /translate route and translation proxy were removed; verify it returns 404
+    const removedTranslate = await callApi('POST', '/api/dsh-prism-style/translate', {}, { text: 'hello', engine: 'machine' });
+    assert.equal(removedTranslate.status, 404);
+    assert.equal(removedTranslate.data.error, 'NOT_FOUND');
+
+    const hostSrc = fs.readFileSync(path.join(ROOT, 'lib', 'host', 'index.js'), 'utf8');
+    assert.equal(hostSrc.includes('translateViaMachine'), false);
+    assert.equal(hostSrc.includes("'/translate'"), false);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
