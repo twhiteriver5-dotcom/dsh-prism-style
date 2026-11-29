@@ -1,0 +1,28 @@
+name: 问题反馈 (Bug Report)
+description: 反馈 DeepSeek Prism 插件在 DeepSeek Harness 中的异常、样式错位或兼容问题
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 请简述遇到的问题和预期表现
+    validations:
+      required: true
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DeepSeek Harness (`dsh`) 版本与运行环境
+      placeholder: 例如：dsh 0.2.2-rc.3 / Windows 11 Desktop 或 Chrome 131
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 安装方式（GitHub / .tgz / link）
+        2. 触发操作的页面或设置项
+        3. 控制台报错或截图
+    validations:
+      required: true

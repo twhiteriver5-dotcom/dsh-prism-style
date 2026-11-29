@@ -1,0 +1,4 @@
+plugins:
+  dsh-prism-style:
+    name: DeepSeek Prism
+    description: Optical UI suite for DeepSeek Harness featuring four themes, interactive DeepSeek pixel whale companions, context vial, and reasoning effort slider.

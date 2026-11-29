@@ -1,0 +1,22 @@
+# Dependencies & caches
+node_modules/
+.npm/
+.pnpm-store/
+
+# Packed release artifacts (generated via `npm run pack:plugin`)
+dist/
+*.tgz
+
+# Local runtime state & logs
+*.log
+npm-debug.log*
+.dsh/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp

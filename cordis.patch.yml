@@ -1,0 +1,4 @@
+# DeepSeek Prism optical theme bundle patch: registers dsh-prism-style in the DSH web roster.
+- insert:
+    - id: ui-skin-prism-style
+      name: 'dsh-prism-style'

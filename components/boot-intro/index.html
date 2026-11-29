@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-dsh-prism-palette="obsidian" data-dsh-prism-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepSeek Prism · 黑曜棱镜启明 — 独立启动动画</title>
+  <link rel="icon" href="./prism-mark.svg" />
+  <link rel="stylesheet" href="./boot-intro.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--dp-font-sans, 'Inter', 'Segoe UI Variable', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif);
+    }
+    body {
+      background: var(--dp-canvas);
+      color: var(--dp-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+    .demo-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 28px 32px;
+      border-radius: 18px;
+      background: var(--dp-surface);
+      border: 1px solid var(--dp-border-2);
+      box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      max-width: min(460px, 92vw);
+    }
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .demo-brand img {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+    .demo-panel h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .demo-panel p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--dp-fg-muted);
+      line-height: 1.6;
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .demo-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--dp-border-2);
+      background: var(--dp-surface-2);
+      color: var(--dp-fg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+    .demo-btn:hover { transform: translateY(-1px); border-color: var(--dp-accent); }
+    .demo-btn.is-primary {
+      background: var(--dp-accent);
+      border-color: var(--dp-accent);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-panel">
+    <div class="demo-brand">
+      <img src="./prism-mark.svg" alt="DeepSeek Prism 3D" />
+      <h1>DeepSeek Prism · 黑曜棱镜启明</h1>
+    </div>
+    <p>独立启动动画包（总时长 ~1.35s，点击幕布或按 Esc / Space / Enter 可立即跳过）。可自由切换四套配色或以慢放预览每一帧光效。</p>
+    <div class="demo-row">
+      <button type="button" class="demo-btn is-primary" id="btn-replay">✨ 正常重播 (~1.35s)</button>
+      <button type="button" class="demo-btn" id="btn-slow">🎞️ 慢放预览 (~3.2s)</button>
+    </div>
+    <div class="demo-row">
+      <button type="button" class="demo-btn" data-pal="obsidian">深空黑曜</button>
+      <button type="button" class="demo-btn" data-pal="warm">暖炭玄岩</button>
+      <button type="button" class="demo-btn" data-pal="crystal">白昼冷晶</button>
+      <button type="button" class="demo-btn" data-pal="alabaster">暖白画册</button>
+    </div>
+  </main>
+
+  <script src="./boot-intro.js"></script>
+  <script>
+    (function () {
+      var currentPalette = 'obsidian';
+      function play(slow) {
+        window.DeepSeekPrismBootIntro.playBootIntro({
+          iconSrc: './prism-mark.svg',
+          palette: currentPalette,
+          slow: Boolean(slow),
+          force: true,
+        });
+      }
+      document.getElementById('btn-replay').addEventListener('click', function () { play(false); });
+      document.getElementById('btn-slow').addEventListener('click', function () { play(true); });
+      document.querySelectorAll('[data-pal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentPalette = btn.getAttribute('data-pal') || 'obsidian';
+          play(false);
+        });
+      });
+      play(false);
+    })();
+  </script>
+</body>
+</html>

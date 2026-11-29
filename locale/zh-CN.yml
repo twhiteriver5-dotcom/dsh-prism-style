@@ -1,0 +1,4 @@
+plugins:
+  dsh-prism-style:
+    name: DeepSeek Prism · 黑曜棱镜
+    description: 基于黑曜棱镜光学视觉模板的 DeepSeek Harness 界面套件，内置 DeepSeek 蓝鲸像素伙伴、四套配色、上下文试管与推理滑块。

@@ -1,0 +1,11 @@
+{
+  "id": "prism-style",
+  "name": "DeepSeek Prism · 黑曜棱镜",
+  "tagline": "光学界面套件 · 3D 蓝鲸与流光 Prism 徽章 · 字符波纹与呼吸极光 · 22 颗星尘推理浮窗 · 7 位像素伙伴",
+  "accent": "#4d6bfe",
+  "bodyAttr": "data-dsh-prism-style",
+  "package": "dsh-prism-style",
+  "wiring": {
+    "id": "ui-skin-prism-style"
+  }
+}

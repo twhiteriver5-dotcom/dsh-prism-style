@@ -1,0 +1,16 @@
+name: 功能建议 (Feature Request)
+description: 提议新的光学配色、动效细节或像素伙伴互动彩蛋
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 功能设想
+      description: 描述希望新增的功能、动效或适配场景
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 参考样式或补充说明
+      placeholder: 可附上参考图或交互细节说明

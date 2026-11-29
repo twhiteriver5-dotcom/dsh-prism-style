@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN" data-demo-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>推理等级 · 紫域星尘能量滑块（独立组件包）</title>
+  <link rel="stylesheet" href="./effort-slider.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Inter', 'Segoe UI Variable', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(64% 52% at 50% 35%, rgba(139, 92, 246, 0.16), transparent 70%),
+        #0b0c11;
+      color: #f2f4fa;
+      transition: background 220ms ease, color 220ms ease;
+    }
+    html[data-demo-theme='light'] body {
+      background:
+        radial-gradient(64% 52% at 50% 35%, rgba(139, 92, 246, 0.12), transparent 70%),
+        #eef2f8;
+      color: #0f172a;
+    }
+    .showcase {
+      width: min(460px, 94vw);
+      padding: 26px 26px 22px;
+      border-radius: 18px;
+      background: rgba(18, 19, 27, 0.92);
+      border: 1px solid rgba(210, 224, 255, 0.11);
+      box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    html[data-demo-theme='light'] .showcase {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.18);
+    }
+    .showcase-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .showcase-head h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .showcase-badge {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      color: #a78bfa;
+    }
+    .slider-stage {
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px;
+      border-radius: 14px;
+      background: rgba(9, 9, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    html[data-demo-theme='light'] .slider-stage {
+      background: rgba(241, 245, 251, 0.9);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #8b93ab;
+      letter-spacing: 0.02em;
+    }
+    html[data-demo-theme='light'] .ctrl-label { color: #64748b; }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(210, 224, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #d3d8e8;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(168, 85, 247, 0.65);
+      color: #ffffff;
+    }
+    .pill-btn.is-active {
+      background: #7c3aed;
+      border-color: #8b5cf6;
+      color: #ffffff;
+    }
+    html[data-demo-theme='light'] .pill-btn {
+      border-color: rgba(15, 23, 42, 0.14);
+      background: #f1f5f9;
+      color: #334155;
+    }
+    html[data-demo-theme='light'] .pill-btn.is-active {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #ffffff;
+    }
+    .readout {
+      font-size: 11.5px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      color: #9ba3bc;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(210, 224, 255, 0.08);
+    }
+    html[data-demo-theme='light'] .readout {
+      color: #475569;
+      border-top-color: rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <main class="showcase">
+    <div class="showcase-head">
+      <h1>推理等级 · 紫域星尘能量滑块</h1>
+      <span class="showcase-badge">22 Stars · Zero-Dep</span>
+    </div>
+
+    <div class="slider-stage" id="slider-mount"></div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">快速切换档位（也可直接拖拽滑块或按 ← / → 方向键）</div>
+      <div class="ctrl-row" id="tier-row">
+        <button type="button" class="pill-btn" data-tier="off">Off</button>
+        <button type="button" class="pill-btn" data-tier="low">Low</button>
+        <button type="button" class="pill-btn" data-tier="medium">Medium</button>
+        <button type="button" class="pill-btn" data-tier="high">High</button>
+        <button type="button" class="pill-btn is-active" data-tier="r1-max">Extra</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">外观主题与色调</div>
+      <div class="ctrl-row">
+        <button type="button" class="pill-btn is-active" data-theme-btn="dark">深色黑曜</button>
+        <button type="button" class="pill-btn" data-theme-btn="light">浅色画布</button>
+        <button type="button" class="pill-btn is-active" data-tone-btn="follow">经典蓝紫</button>
+        <button type="button" class="pill-btn" data-tone-btn="iris">鸢尾紫</button>
+        <button type="button" class="pill-btn" data-tone-btn="cobalt">钴蓝</button>
+        <button type="button" class="pill-btn" data-tone-btn="amber">琥珀</button>
+        <button type="button" class="pill-btn" data-tone-btn="mono">极简灰</button>
+      </div>
+    </div>
+
+    <div class="readout">
+      <span id="readout-val">当前值：r1-max (Extra)</span>
+      <span id="readout-stars">星尘：22 / 22</span>
+    </div>
+  </main>
+
+  <script src="./effort-slider.js"></script>
+  <script>
+    (function () {
+      var api = window.DeepSeekPrismEffortSlider;
+      var mountEl = document.getElementById('slider-mount');
+      var readoutVal = document.getElementById('readout-val');
+      var readoutStars = document.getElementById('readout-stars');
+
+      function updateReadout(item, idx) {
+        var pct = idx / (api.DEFAULT_EFFORT_LEVELS.length - 1);
+        var opt = api.computeEffortSliderOptics(pct);
+        readoutVal.textContent = '当前值：' + item.id + ' (' + item.label + ')';
+        readoutStars.textContent = '星尘：' + opt.visibleStars + ' / 22';
+        document.querySelectorAll('[data-tier]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-tier') === item.id);
+        });
+      }
+
+      var slider = api.mountEffortSlider(mountEl, {
+        title: '推理等级',
+        value: 'r1-max',
+        width: '320px',
+        theme: 'dark',
+        accentTone: 'follow',
+        onPreview: updateReadout,
+        onChange: updateReadout,
+      });
+
+      document.querySelectorAll('[data-tier]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          slider.setValue(btn.getAttribute('data-tier'));
+        });
+      });
+
+      document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var th = btn.getAttribute('data-theme-btn');
+          document.documentElement.setAttribute('data-demo-theme', th);
+          slider.setTheme(th);
+          document.querySelectorAll('[data-theme-btn]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-tone-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tn = btn.getAttribute('data-tone-btn');
+          slider.setAccentTone(tn);
+          document.querySelectorAll('[data-tone-btn]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

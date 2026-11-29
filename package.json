@@ -1,0 +1,81 @@
+{
+  "name": "dsh-prism-style",
+  "version": "1.0.0",
+  "description": "DeepSeek Prism (黑曜棱镜) — Based on RMvdesi/obsidian-prism (https://github.com/RMvdesi/obsidian-prism); optical UI theme, 3D DeepSeek brand lockup, starry reasoning effort HUD & 7-entity pixel companion suite for DeepSeek Harness (dsh).",
+  "type": "module",
+  "main": "lib/host/index.js",
+  "icon": "./lib/prism-mark.svg",
+  "exports": {
+    ".": "./lib/host/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./lib/prism-mark.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./locale/*": "./locale/*"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.3"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs/DETAIL.md",
+    "skin.json",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "preview": "node scripts/preview-server.mjs",
+    "promo": "node scripts/promo-server.mjs",
+    "pack:plugin": "node scripts/pack-plugin.mjs",
+    "install:dsh": "node scripts/install-dsh.mjs",
+    "uninstall:dsh": "node scripts/install-dsh.mjs --uninstall",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/pack-plugin.mjs && node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "web-ui",
+    "theme",
+    "obsidian-prism",
+    "pixel-mascot",
+    "effort-slider"
+  ],
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/twhiteriver5-dotcom/dsh-prism-style.git"
+  },
+  "homepage": "https://github.com/twhiteriver5-dotcom/dsh-prism-style#readme",
+  "bugs": {
+    "url": "https://github.com/twhiteriver5-dotcom/dsh-prism-style/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.18.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  }
+}
